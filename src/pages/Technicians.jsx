@@ -1,9 +1,8 @@
 import React from 'react'
-import MainLayout from '../layouts/MainLayout'
 
 function Technicians() {
     return (
-        <MainLayout>
+     
             <div>
                 <h1 className="text-3xl font-bold text-slate-800">
                     Technicians
@@ -12,7 +11,7 @@ function Technicians() {
                     Manage your repair technicians here.
                 </p>
             </div>
-        </MainLayout>
+      
     )
 }
 

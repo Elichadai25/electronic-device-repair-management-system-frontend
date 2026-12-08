@@ -1,9 +1,8 @@
 import { Plus, Users } from 'lucide-react'
-import MainLayout from "../layouts/MainLayout"
 
 function Customers() {
     return (
-        <MainLayout>
+        
             <div>
                 <div className="flex items-center justify-between">
                     <div>
@@ -47,7 +46,7 @@ function Customers() {
                     </div>
                 </div>
             </div>
-        </MainLayout>
+      
 
     )
 }

@@ -1,6 +1,6 @@
 import React from 'react'
 import { Users, Smartphone, ClipboardList, Wrench, } from 'lucide-react'
-import MainLayout from '../layouts/MainLayout'
+
 
 const statistics = [
     {
@@ -30,7 +30,7 @@ const statistics = [
 ]
 function Dashboard() {
     return (
-        <MainLayout>
+        
             <div>
                 <h1 className="text-3xl font-bold text-slate-800">
                     Dashboard
@@ -88,7 +88,7 @@ function Dashboard() {
                     </div>
                 </div>
             </div>
-        </MainLayout>
+     
 
     )
 }

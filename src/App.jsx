@@ -1,20 +1,35 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { Routes, Route } from 'react-router-dom'
+import Layout from './components/Layout'
 import Dashboard from './pages/Dashboard'
 import Customers from './pages/Customers'
 import Technicians from './pages/Technicians'
 import RepairOrders from './pages/RepairOrders'
+
+function NotFound () {
+  return (
+    <div className ="flex min-h-screen items-center justify-center">
+     <h1 className="text-2xl font-bold text-slate-800">
+      404 - Page Not Found
+     </h1>
+    </div>
+  )
+}
 function App() {
 
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Dashboard />} />
-        <Route path="/customers" element={<Customers />} />
-        <Route path="/technicians" element={<Technicians />} />
-        <Route path="/repair-orders" element={<RepairOrders />} />
-      </Routes>
-    </BrowserRouter>
+    <Routes>
+   
+      <Route path="/" element={<Layout />}>
+        <Route index element={ <Dashboard />} />
+        <Route path="customers" element={<Customers />} />
+        <Route path="technicians" element={<Technicians />} />
+        <Route path="repair-orders" element={<RepairOrders />} />
+    </Route>
+    <Route path="*" element={<NotFound />} />
+    </Routes>
+    
   )
+
 
 
 

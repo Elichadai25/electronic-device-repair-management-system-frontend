@@ -1,8 +1,7 @@
 import React from 'react'
-import MainLayout from '../layouts/MainLayout'
+
 function RepairOrders() {
     return (
-        <MainLayout>
             <div>
                 <h1 className="text-3xl font-bold text-slate-800">
                     Repair Orders
@@ -11,8 +10,6 @@ function RepairOrders() {
                     Manage your repair orders here.
                 </p>
             </div>
-        </MainLayout>
-
     )
 }
 
