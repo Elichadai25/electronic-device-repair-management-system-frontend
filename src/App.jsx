@@ -5,6 +5,8 @@ import Customers from './pages/Customers'
 import Technicians from './pages/Technicians'
 import RepairOrders from './pages/RepairOrders'
 import DeviceTypes from './pages/DeviceTypes'
+import Workbenches from './pages/Workbenches'
+import { Navigate } from 'react-router-dom'
 function NotFound () {
   return (
     <div className ="flex min-h-screen items-center justify-center">
@@ -20,9 +22,11 @@ function App() {
     <Routes>
    
       <Route path="/" element={<Layout />}>
-        <Route index element={ <Dashboard />} />
+        <Route index element={<Navigate to="/home" replace />} />
+        <Route path="home" element={ <Dashboard />} />
         <Route path="customers" element={<Customers />} />
-          <Route path="device-types" element={<DeviceTypes />} />
+        <Route path="workbenchs" element={<Workbenches />} /> 
+        <Route path="device-types" element={<DeviceTypes />} />
         <Route path="technicians" element={<Technicians />} />
         <Route path="repair-orders" element={<RepairOrders />} />
     </Route>

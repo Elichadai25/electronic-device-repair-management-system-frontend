@@ -6,9 +6,10 @@ import {
 import { NavLink } from 'react-router-dom'
 
 const menuItems = [
-    { name: 'Dashboard', icon: LayoutDashboard },
+    { name: 'Home', icon: LayoutDashboard },
     { name: 'Customers', icon: Users },
     { name: 'Device Types', icon: Smartphone },
+     { name: 'Workbenches', icon: Wrench},
     { name: 'Technicians', icon: Wrench },
     { name: 'Repair Orders', icon: ClipboardList },
     { name: 'Settings', icon: Settings }
@@ -28,7 +29,7 @@ function Sidebar() {
 
                         <NavLink
                             key={item.name}
-                            to={item.name === 'Dashboard' ? '/' : `/${item.name.toLowerCase().replace(' ', '-')}`}
+                         to={`/${item.name.toLowerCase().replace(' ', '-')}`}
                             className={({ isActive }) =>
                                 `flex items-center gap-3 p-3 rounded-lg ${isActive ? 'bg-slate-700' : 'hover:bg-slate-700'
                                 }`
