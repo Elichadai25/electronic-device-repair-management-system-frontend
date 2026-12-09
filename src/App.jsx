@@ -4,7 +4,7 @@ import Dashboard from './pages/Dashboard'
 import Customers from './pages/Customers'
 import Technicians from './pages/Technicians'
 import RepairOrders from './pages/RepairOrders'
-
+import DeviceTypes from './pages/DeviceTypes'
 function NotFound () {
   return (
     <div className ="flex min-h-screen items-center justify-center">
@@ -22,6 +22,7 @@ function App() {
       <Route path="/" element={<Layout />}>
         <Route index element={ <Dashboard />} />
         <Route path="customers" element={<Customers />} />
+          <Route path="device-types" element={<DeviceTypes />} />
         <Route path="technicians" element={<Technicians />} />
         <Route path="repair-orders" element={<RepairOrders />} />
     </Route>

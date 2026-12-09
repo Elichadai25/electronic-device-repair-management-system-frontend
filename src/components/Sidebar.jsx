@@ -8,6 +8,7 @@ import { NavLink } from 'react-router-dom'
 const menuItems = [
     { name: 'Dashboard', icon: LayoutDashboard },
     { name: 'Customers', icon: Users },
+    { name: 'Device Types', icon: Smartphone },
     { name: 'Technicians', icon: Wrench },
     { name: 'Repair Orders', icon: ClipboardList },
     { name: 'Settings', icon: Settings }
