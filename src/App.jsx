@@ -25,7 +25,7 @@ function App() {
         <Route index element={<Navigate to="/home" replace />} />
         <Route path="home" element={ <Dashboard />} />
         <Route path="customers" element={<Customers />} />
-        <Route path="workbenchs" element={<Workbenches />} /> 
+        <Route path="workbenches" element={<Workbenches />} /> 
         <Route path="device-types" element={<DeviceTypes />} />
         <Route path="technicians" element={<Technicians />} />
         <Route path="repair-orders" element={<RepairOrders />} />
