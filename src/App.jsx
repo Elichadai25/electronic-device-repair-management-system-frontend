@@ -7,6 +7,7 @@ import RepairOrders from './pages/RepairOrders'
 import DeviceTypes from './pages/DeviceTypes'
 import Workbenches from './pages/Workbenches'
 import { Navigate } from 'react-router-dom'
+import TechnicianDetailPage  from './pages/TechnicianDetailPage'
 function NotFound () {
   return (
     <div className ="flex min-h-screen items-center justify-center">
@@ -28,6 +29,8 @@ function App() {
         <Route path="workbenches" element={<Workbenches />} /> 
         <Route path="device-types" element={<DeviceTypes />} />
         <Route path="technicians" element={<Technicians />} />
+        <Route path="technicians/:id"
+         element={<TechnicianDetailPage />} />
         <Route path="repair-orders" element={<RepairOrders />} />
     </Route>
     <Route path="*" element={<NotFound />} />
