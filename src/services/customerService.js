@@ -1,4 +1,5 @@
 import api from '../api/api'
+
 export const getAllCustomers = async () => {
     // get all customers
     const response = await api.get('/customers/all')
@@ -33,5 +34,10 @@ export const searchCustomersByLastName = async (lastName) => {
         params: { lastName }
 
     })
+    return response.data
+}
+// get customers assigned to a technician
+export const getCustomersOfTechnician = async (technicianId) => {
+    const response = await api.get(`/customers/of-technician/${technicianId}`)
     return response.data
 }

@@ -8,6 +8,7 @@ import {
 } from '../services/technicianService'
 import { getAllWorkbenches } from '../services/workbenchService'
 import { getAllDeviceTypes } from '../services/deviceTypeService'
+import { Link } from 'react-router-dom'
 function Technicians() {
     const [technicians, setTechnicians] = useState([])
     const [workbenches, setWorkbenches] = useState([])
@@ -79,8 +80,14 @@ function Technicians() {
             }))
         }
         try {
+            if (editingId) {
+                await updateTechnician(editingId ,technicianData)
+                setSuccessMessage('Technician updated successfully.')
+            
+        } else {
             await saveTechnician(technicianData)
             setSuccessMessage('Technician saved successfully.')
+        }
             setFormData({
                 firstName: '',
                 lastName: '',
@@ -98,6 +105,42 @@ function Technicians() {
         )
      }
     }
+    const handleEdit = (technician) => {
+        setEditingId(technician.id)
+
+        setFormData({
+            firstName: technician.firstName || '',
+            lastName: technician.lastName || '',
+            phone: technician.phone || '',
+            workbenchId: technician.workbench?.id || '',
+            deviceTypeIds: technician.deviceTypes?.map((device) => device.id) || []
+
+        })
+        setFormError('')
+        setSuccessMessage('')
+        setShowForm(true)
+    }
+    const handleDelete = async (id) => {
+        const confirmed = window.confirm(
+            'Are you sure you want to delete this technician?'
+        )
+        if (!confirmed) 
+            return
+        setFormError('')
+        setSuccessMessage('')
+        
+        try {
+            const message = await deleteTechnician(id)
+            setSuccessMessage(message || 'Technician deleted successfully.')
+
+            await loadData()
+        } catch (error) {
+            console.error('Error deleting technician:', error)
+setFormError(
+    error.response?.data || 'Failed to delete technician.'
+)
+        }
+    }
     return (
      
             <div className="space-y-6">
@@ -112,6 +155,15 @@ function Technicians() {
   <div className="flex justify-end">
     <button
     onClick={() => {
+        setEditingId(null)
+        setFormData({
+            firstName: '',
+            lastName: '',
+            phone: '',
+            workbenchId: '',
+            deviceTypeIds: []
+
+        })
         setShowForm(true)
         setFormError('')
         setSuccessMessage('')
@@ -132,7 +184,7 @@ onSubmit={handleSubmit}
      className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="mb-5 flex items-center justify-between">
             <h2 className="text-xl font-semibold text-slate-800">
-              Add New Technician  
+              {editingId ? 'Edit Technician' : 'Add New Technician'}
             </h2>
             <button 
             type="button"
@@ -259,7 +311,7 @@ onSubmit={handleSubmit}
             <button
                 type="submit"
                 className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-700">
-                Save Technician
+                {editingId ? 'Update Technician': 'Save Technician'}
             </button>
         </div>
     </form>
@@ -285,13 +337,20 @@ onSubmit={handleSubmit}
                                 <th className="px-6 py-4">Phone</th>
                                 <th className="px-6 py-4">Workbench</th>
                                 <th className="px-6 py-4">Device Types</th>
+                                <th className="px-6 py-4">Actions</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
                             {technicians.map((technician) => (
                                 <tr key={technician.id}>
                                     <td className="px-6 py-4 font-medium text-slate-800">
-                                        {technician.firstName} {technician.lastName}
+                                        <Link
+                                        to={`/technicians/${technician.id}`}
+                                        className="text-blue-600 hover:text-blue-800 hover:underline">
+                                          {technician.firstName}
+                                        </Link>
+                                        {' '}
+                                       {technician.lastName}
                                     </td>
                                     <td className="px-6 py-4 text-slate-600">
                                         <span className="flex items-center gap-2">
@@ -300,13 +359,32 @@ onSubmit={handleSubmit}
                                         </span>
                                     </td>
                                     <td className="px-6 py-4 text-slate-600">
-                                        {technician.workbench?.name || 'Not assigned'}
+                                        {technician.workbench
+                                        ? `Workbench ${technician.workbench.benchNumber}`
+                                        : 'Not assigned'}
                                     </td>
-                                    <td className="px-6 py-4 text-slate-600">
-                                        {technician.deviceTypes?.length > 0
+                                     <td className="px-6 py-4 text-slate-600">
+                                      {technician.deviceTypes?.length > 0
                                         ? technician.deviceTypes.map((device) => device.name).join(', ')
                                         :'None assigned'}
-                                    </td>
+                                        </td>
+                                    <td className="px-6 py-4">
+                                        <button
+                                        onClick={() => handleEdit(technician)}
+                                        className="rounded-lg p-2 text-blue-600 hover:bg-blue-50"
+                                        title="Edit technician" >
+                                            <Pencil size={18} />
+                                        </button>
+
+                                        <button
+                                        onClick={() => handleDelete(technician.id)}
+                                        className="rounded-lg p-2 text-red-600 hover:bg-red-50">
+                                        <Trash2 size={18} />
+                                        </button>
+
+                                        </td>
+                
+                                    
                                 </tr>
                             ))}
                         </tbody>
