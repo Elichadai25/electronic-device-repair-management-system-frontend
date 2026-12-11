@@ -1,15 +1,17 @@
 import { Plus, Users, X, Pencil, Trash2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { getAllCustomers, saveCustomer, updateCustomer, deleteCustomer } from '../services/customerService'
+import { getAllCustomers, saveCustomer, updateCustomer, deleteCustomer, searchCustomersByLastName } from '../services/customerService'
 function Customers() {
     const [customers, setCustomers] = useState([])
-        const [loading, setLoading] = useState(true)
+    const [searchTerm, setSearchTerm] = useState('')
+    const [searchError, setSearchError] = useState('')
+    const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
     const [formError, setFormError] = useState('')
     const [successMessage, setSuccessMessage] = useState('')
     const [showForm, setShowForm] = useState(false)
     const [editingCustomerId, setEditingCustomerId] = useState(null)
- const [formData, setFormData] = useState( {
+    const [formData, setFormData] = useState( {
     customerCode: '' ,
     firstName: '',
     lastName: '',
@@ -92,6 +94,40 @@ function Customers() {
     }
     
  }
+ const handleSearch =async (e) => {
+    e.preventDefault()
+    setSearchError('')
+    if (!searchTerm.trim()) {
+        setSearchError('Please enter a last name to search.')
+        return
+    }
+    try {
+        const data = await searchCustomersByLastName(searchTerm.trim())
+        setCustomers(data)
+        if (data.length === 0) {
+            setSearchError('No customer found.')
+        }
+    } catch (error) {
+        console.error('Error searching customers:', error)
+        setSearchError(
+            typeof error.response?.data === 'string'
+            ?error.response.data
+            : 'Failed to search Customers.'
+        )
+    }
+ }
+        const handleShowAll = async () => {
+        setSearchTerm('')
+        setSearchError('')
+
+           try {
+        const data = await getAllCustomers()
+        setCustomers(data)
+           } catch (error) {
+               console.error('Error loading customers:', error)
+               setSearchError('Failed to load customers.')
+    }
+}
     return (
         
             <div>
@@ -228,51 +264,81 @@ function Customers() {
                     <h2 className="text-xl font-bold text-slate-800 mb-6">
                         Customer List
                     </h2>
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left">
-                            <thead>
-                                <tr className="border-b text-slate-500 text-sm">
-                                    <th className="py-3">Customer Code </th>
-                                    <th className="py-3">First Name </th>
-                                    <th className="py-3">Last Name </th>
-                                    <th className="py-3">Phone Number</th>
-                                    <th className="py-3">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {loading ? (
-                                
-                                <tr>
-                                    <td colSpan="5" className="text-center py-10">
-                                        Loading customers...
-                                    </td>
-                                    </tr>
-                                ) : error ? (
-                                    <tr>
-                                    <td colSpan="5" className="text-center py-10 text-red-500">
-                                        {error}
-                                        </td>
-                                        </tr>
-                                ) : customers.length === 0 ? (
-                                    <tr>
-                                        <td colSpan="5" className="text-center py-10 text-slate-400">
-                                            <Users size={35} className="mx-auto mb-2" />
-                                            No customers found.
-                                            </td>
-                                    </tr>
-                                ) : (
-                                    customers.map((customer) => (
-                 <tr key={customer.id} className="border-b">
-    <td className="py-3">{customer.customerCode}</td>
-    <td className="py-3">{customer.firstName}</td>
-    <td className="py-3">{customer.lastName}</td>
-    <td className="py-3">{customer.phone}</td>
+                    <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3 mb-5">
+    <input
+        type="text"
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+        placeholder="Search by last name..."
+        className="flex-1 border rounded-lg p-3"
+    />
 
-    <td className="py-3">
-        <button
+    <button
+        type="submit"
+        className="bg-blue-600 text-white px-5 py-3 rounded-lg hover:bg-blue-700"
+    >
+        Search
+    </button>
+
+    <button
+        type="button"
+        onClick={handleShowAll}
+        className="border border-slate-300 px-5 py-3 rounded-lg hover:bg-slate-50"
+    >
+        Show All
+    </button>
+</form>
+
+{searchError && (
+    <p className="mb-4 text-sm text-red-600">
+        {searchError}
+    </p>
+)}
+    <div className="overflow-x-auto">
+          <table className="w-full text-left">
+          <thead>
+          <tr className="border-b text-slate-500 text-sm">
+          <th className="py-3">Customer Code </th>
+          <th className="py-3">First Name </th>
+           <th className="py-3">Last Name </th>
+            <th className="py-3">Phone Number</th>
+            <th className="py-3">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+     {loading ? (
+        <tr>
+        <td colSpan="5" className="text-center py-10">
+          Loading customers...
+        </td>
+        </tr>
+        ) : error ? (
+        <tr>
+        <td colSpan="5" className="text-center py-10 text-red-500">
+            {error}
+        </td>
+        </tr>
+         ) : customers.length === 0 ? (
+        <tr>
+                                        
+        <td colSpan="5" className="text-center py-10 text-slate-400">
+        <Users size={35} className="mx-auto mb-2" />
+            No customers found.
+        </td>
+         </tr>
+         ) : (
+              customers.map((customer) => (
+                 <tr key={customer.id} className="border-b">
+                <td className="py-3">{customer.customerCode}</td>
+                <td className="py-3">{customer.firstName}</td>
+                <td className="py-3">{customer.lastName}</td>
+                <td className="py-3">{customer.phone}</td>
+ 
+            <td className="py-3">
+               <button
             onClick={() => {
-                setEditingCustomerId(customer.id)
-                setFormData({
+                 setEditingCustomerId(customer.id)
+                 setFormData({
                     customerCode: customer.customerCode,
                     firstName: customer.firstName,
                     lastName: customer.lastName,
